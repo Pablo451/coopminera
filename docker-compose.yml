@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    container_name: coopminera_app
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+
+  nginx:
+    image: nginx:alpine
+    container_name: coopminera_nginx
+    ports:
+      - "8000:80"
+    volumes:
+      - ./:/var/www
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+
+  db:
+    image: mysql:8.0
+    container_name: coopminera_db
+    environment:
+      MYSQL_DATABASE: coopminera_db
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+    ports:
+      - "3307:3306"
